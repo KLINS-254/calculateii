@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07152d">
+  <meta name="description" content="A free, modern age calculator. Calculate your exact age, days lived, next birthday and zodiac sign.">
+  <title>AGE CALCULATOR</title>
+  <style>
+    :root{color-scheme:dark;--bg:#061226;--panel:#0d1d38;--panel2:#102545;--line:#20395e;--text:#eef5ff;--muted:#9bb0ce;--blue:#55a8ff;--cyan:#63e0e5;--gold:#ffd47a;--danger:#ff8794}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#163765 0,transparent 42%),radial-gradient(ellipse at 90% 15%,#102b50 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    .wrap{width:min(100% - 32px,900px);margin:auto;padding:38px 0 50px}.top{text-align:center;margin-bottom:28px}.mark{display:inline-grid;place-items:center;width:54px;height:54px;border:1px solid #38608e;border-radius:17px;background:linear-gradient(145deg,#173d6c,#0c1b34);box-shadow:0 12px 35px #0005;color:var(--cyan);font-size:25px}
+    h1{font-size:clamp(30px,6vw,46px);letter-spacing:.08em;margin:13px 0 4px;font-weight:850}.sub{color:var(--muted);margin:0}.panel{background:linear-gradient(145deg,#102342ed,#0a1930f2);border:1px solid var(--line);border-radius:23px;padding:clamp(18px,4vw,30px);box-shadow:0 20px 60px #0004}
+    .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field label{display:block;color:#c5d5ec;font-size:13px;font-weight:700;margin:0 0 8px}.field input{width:100%;padding:14px 15px;border:1px solid #2a456c;border-radius:12px;background:#07162c;color:var(--text);font:inherit;outline:none}.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #55a8ff22}.hint{font-size:12px;color:var(--muted);margin:7px 0 0}.actions{display:flex;gap:11px;margin-top:19px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:13px 19px;font-weight:800;font-size:14px;cursor:pointer;transition:.18s}.btn:active{transform:translateY(1px)}.primary{background:linear-gradient(100deg,#4b9dff,#55d2e4);color:#06152b;flex:1}.secondary{background:#162d4d;color:#dceaff;border:1px solid #2b4770}.error{min-height:22px;color:var(--danger);font-size:13px;margin:10px 0 0}
+    .results{display:none;margin-top:20px}.results.show{display:block}.resulthead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.resulthead h2{font-size:19px;margin:0}.tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);background:#163e4c;padding:6px 10px;border-radius:30px}
+    .agehero{border:1px solid #2b4d78;border-radius:18px;padding:22px;background:linear-gradient(120deg,#102d52,#0d2341);text-align:center}.agehero .big{font-size:clamp(32px,8vw,52px);font-weight:900;letter-spacing:-.04em;line-height:1.15}.agehero .caption{color:var(--muted);font-size:13px;margin-top:7px}.ageparts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.part{background:#07172d;border:1px solid #1e385b;border-radius:13px;padding:13px 8px;text-align:center}.part strong{display:block;font-size:25px;color:#fff}.part span{font-size:12px;color:var(--muted)}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:14px}.stat{padding:15px;background:#0a1a31;border:1px solid #1d3657;border-radius:14px}.stat .label{font-size:12px;color:var(--muted)}.stat .value{font-size:21px;font-weight:800;margin-top:3px}.stat .small{font-size:12px;color:var(--muted);margin-top:2px}.resultbuttons{display:flex;gap:10px;margin-top:14px}.resultbuttons .btn{flex:1}
+    .history{margin-top:20px}.historytop{display:flex;justify-content:space-between;align-items:center;gap:12px}.history h2{font-size:18px;margin:0}.historylist{display:grid;gap:8px;margin-top:12px}.historyitem{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#09182e;border:1px solid #1c3454;border-radius:12px;padding:11px 13px}.historyitem strong{display:block;font-size:14px}.historyitem span{font-size:12px;color:var(--muted)}.historyitem button{background:#173153;border:1px solid #2b4770;color:#dceaff;border-radius:9px;padding:7px 10px;cursor:pointer}.empty{color:var(--muted);font-size:13px;padding:14px 0}.foot{text-align:center;color:#7389a8;font-size:12px;margin-top:22px}.foot a{color:#9fcaff}
+    @media(max-width:580px){.wrap{padding-top:25px}.formgrid{grid-template-columns:1fr}.actions .btn{width:100%}.ageparts{gap:7px}.part{padding:11px 4px}.part strong{font-size:22px}.stats{gap:8px}.stat{padding:12px}.stat .value{font-size:18px}.resultbuttons{flex-direction:column}.resulthead{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="mark" aria-hidden="true">◷</div>
+      <h1>AGE CALCULATOR</h1>
+      <p class="sub">Know your age. Count every moment.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="calc-title">
+      <div class="resulthead"><h2 id="calc-title">Enter your date of birth</h2><span class="tag">Free age tool</span></div>
+      <div class="formgrid">
+        <div class="field">
+          <label for="dob">Date of birth</label>
+          <input id="dob" type="date" required>
+        </div>
+        <div class="field">
+          <label for="asof">Calculate age on</label>
+          <input id="asof" type="date">
+          <p class="hint">Leave as today to calculate your current age.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="calculate">Calculate my age</button>
+        <button class="btn secondary" id="reset" type="button">Reset</button>
+      </div>
+      <p class="error" id="error" role="alert"></p>
+
+      <section class="results" id="results" aria-live="polite">
+        <div class="resulthead"><h2>Your age result</h2><span class="tag">Calculated</span></div>
+        <div class="agehero">
+          <div class="big" id="age-line">—</div>
+          <div class="caption">Your exact age on the selected date</div>
+          <div class="ageparts">
+            <div class="part"><strong id="years">0</strong><span>Years</span></div>
+            <div class="part"><strong id="months">0</strong><span>Months</span></div>
+            <div class="part"><strong id="days">0</strong><span>Days</span></div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="label">TOTAL DAYS LIVED</div><div class="value" id="total-days">—</div><div class="small">Including leap days</div></div>
+          <div class="stat"><div class="label">NEXT BIRTHDAY</div><div class="value" id="birthday-count">—</div><div class="small" id="birthday-date">—</div></div>
+          <div class="stat"><div class="label">DAY YOU WERE BORN</div><div class="value" id="weekday">—</div><div class="small" id="birth-date-label">—</div></div>
+          <div class="stat"><div class="label">ZODIAC SIGN</div><div class="value" id="zodiac">—</div><div class="small" id="zodiac-range">Western zodiac</div></div>
+        </div>
+        <div class="resultbuttons">
+          <button class="btn primary" id="share" type="button">Share result</button>
+          <button class="btn secondary" id="save" type="button">Save to history</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel history">
+      <div class="historytop"><h2>Age history</h2><button class="btn secondary" id="clear-history" type="button">Clear history</button></div>
+      <div id="history-list" class="historylist"><p class="empty">Your saved calculations will appear here on this device.</p></div>
+    </section>
+    <footer class="foot">AGE CALCULATOR · Free to use · Your dates stay in your browser</footer>
+  </main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const today = new Date();
+  const isoToday = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+  $('asof').value = isoToday;
+  $('dob').max = isoToday;
+
+  const parseDate = value => {
+    if (!value) return null;
+    const [y,m,d] = value.split('-').map(Number);
+    const date = new Date(Date.UTC(y,m-1,d));
+    return date.getUTCFullYear()===y && date.getUTCMonth()===m-1 && date.getUTCDate()===d ? date : null;
+  };
+  const daysBetween = (a,b) => Math.round((b-a)/86400000);
+  const dateUTC = (y,m,d) => new Date(Date.UTC(y,m,d));
+  const fmt = d => new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(d);
+  const ordinal = n => {const v=n%100;return n+(v>=11&&v<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));};
+  function birthdayInYear(dob, year) {
+    // Treat a 29 February birthday as 28 February in non-leap years.
+    const month=dob.getUTCMonth(), day=dob.getUTCDate();
+    if(month===1 && day===29 && !isLeap(year)) return dateUTC(year,1,28);
+    return dateUTC(year,month,day);
+  }
+  function isLeap(y){return y%4===0&&(y%100!==0||y%400===0);}
+  function ageAt(dob, on) {
+    let y=on.getUTCFullYear()-dob.getUTCFullYear();
+    let anniversary=birthdayInYear(dob,on.getUTCFullYear());
+    if(on<anniversary)y--;
+    let last=birthdayInYear(dob,dob.getUTCFullYear()+y);
+    let next=birthdayInYear(dob,dob.getUTCFullYear()+y+1);
+    // Calendar-month difference since the most recent birthday.
+    let m=(on.getUTCFullYear()-last.getUTCFullYear())*12+(on.getUTCMonth()-last.getUTCMonth());
+    let anchor=dateUTC(last.getUTCFullYear(),last.getUTCMonth()+m,last.getUTCDate());
+    if(anchor>on){m--;anchor=dateUTC(last.getUTCFullYear(),last.getUTCMonth()+m,last.getUTCDate());}
+    const d=daysBetween(anchor,on);
+    return {y,m,d};
+  }
+  function zodiac(d) {
+    const m=d.getUTCMonth()+1, day=d.getUTCDate();
+    const signs=[
+      ['Capricorn','♑','12-22','01-19'],['Aquarius','♒','01-20','02-18'],['Pisces','♓','02-19','03-20'],
+      ['Aries','♈','03-21','04-19'],['Taurus','♉','04-20','05-20'],['Gemini','♊','05-21','06-20'],
+      ['Cancer','♋','06-21','07-22'],['Leo','♌','07-23','08-22'],['Virgo','♍','08-23','09-22'],
+      ['Libra','♎','09-23','10-22'],['Scorpio','♏','10-23','11-21'],['Sagittarius','♐','11-22','12-21']
+    ];
+    const md=m*100+day;
+    const ranges=[[1222,1231,0],[101,119,0],[120,218,1],[219,320,2],[321,419,3],[420,520,4],[521,620,5],[621,722,6],[723,822,7],[823,922,8],[923,1022,9],[1023,1121,10],[1122,1221,11]];
+    const found=ranges.find(([a,b])=>md>=a&&md<=b);
+    const s=signs[found?found[2]:0];
+    return {name:s[0],symbol:s[1]};
+  }
+  let latest=null;
+  function calculate() {
+    $('error').textContent='';
+    const dob=parseDate($('dob').value), on=parseDate($('asof').value||isoToday), now=parseDate(isoToday);
+    if(!dob){$('error').textContent='Please enter a valid date of birth.';return;}
+    if(!on){$('error').textContent='Please enter a valid calculation date.';return;}
+    if(dob>on){$('error').textContent='Date of birth cannot be after the calculation date.';return;}
+    if(dob>now){$('error').textContent='Date of birth cannot be in the future.';return;}
+    const age=ageAt(dob,on), total=daysBetween(dob,on), bday=birthdayInYear(dob,now.getUTCFullYear());
+    let next=bday>=now?bday:birthdayInYear(dob,now.getUTCFullYear()+1);
+    const remaining=daysBetween(now,next);
+    const sign=zodiac(dob);
+    $('age-line').textContent=`${age.y} years, ${age.m} months, ${age.d} days`;
+    $('years').textContent=age.y.toLocaleString();$('months').textContent=age.m;$('days').textContent=age.d;
+    $('total-days').textContent=total.toLocaleString();
+    $('birthday-count').textContent=remaining===0?'Today!':`${remaining.toLocaleString()} days`;
+    $('birthday-date').textContent=fmt(next);
+    $('weekday').textContent=new Intl.DateTimeFormat('en-US',{weekday:'long',timeZone:'UTC'}).format(dob);
+    $('birth-date-label').textContent=fmt(dob);
+    $('zodiac').textContent=`${sign.symbol} ${sign.name}`;
+    $('zodiac-range').textContent='Western zodiac sign';
+    latest={dob:$('dob').value,on:$('asof').value||isoToday,age,total,sign:sign.name,weekday:$('weekday').textContent,next:fmt(next),remaining};
+    $('results').classList.add('show');
+  }
+  $('calculate').addEventListener('click',calculate);
+  $('dob').addEventListener('keydown',e=>{if(e.key==='Enter')calculate();});
+  $('asof').addEventListener('keydown',e=>{if(e.key==='Enter')calculate();});
+  $('reset').addEventListener('click',()=>{$('dob').value='';$('asof').value=isoToday;$('error').textContent='';$('results').classList.remove('show');latest=null;});
+  $('share').addEventListener('click',async()=>{
+    if(!latest)return;
+    const text=`My age is ${latest.age.y} years, ${latest.age.m} months and ${latest.age.d} days.\nTotal days lived: ${latest.total.toLocaleString()}.\nBorn on: ${latest.weekday}.\nZodiac: ${latest.sign}.\nCalculated with AGE CALCULATOR.`;
+    try{if(navigator.share) await navigator.share({title:'My age result',text});else{await navigator.clipboard.writeText(text);$('share').textContent='Copied!';setTimeout(()=>$('share').textContent='Share result',1800);}}
+    catch(e){if(e.name!=='AbortError'){$('error').textContent='Unable to share. Please try again.';}}
+  });
+  function getHistory(){try{return JSON.parse(localStorage.getItem('ageCalcHistory')||'[]')}catch{return []}}
+  function renderHistory(){
+    const list=$('history-list'),items=getHistory();list.innerHTML='';
+    if(!items.length){list.innerHTML='<p class="empty">Your saved calculations will appear here on this device.</p>';return;}
+    items.forEach((item,i)=>{
+      const row=document.createElement('div');row.className='historyitem';
+      const info=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('span'),btn=document.createElement('button');
+      strong.textContent=`${item.age.y}y ${item.age.m}m ${item.age.d}d`;
+      small.textContent=`Born ${item.dob} · Calculated ${item.on}`;
+      info.append(strong,small);btn.textContent='Load';btn.addEventListener('click',()=>{$('dob').value=item.dob;$('asof').value=item.on;calculate();window.scrollTo({top:0,behavior:'smooth'});});
+      row.append(info,btn);list.append(row);
+    });
+  }
+  $('save').addEventListener('click',()=>{
+    if(!latest)return;
+    const items=getHistory().filter(x=>!(x.dob===latest.dob&&x.on===latest.on));
+    items.unshift(latest);localStorage.setItem('ageCalcHistory',JSON.stringify(items.slice(0,10)));
+    renderHistory();$('save').textContent='Saved!';setTimeout(()=>$('save').textContent='Save to history',1600);
+  });
+  $('clear-history').addEventListener('click',()=>{localStorage.removeItem('ageCalcHistory');renderHistory();});
+  renderHistory();
+})();
+</script>
+</body>
+</html>
